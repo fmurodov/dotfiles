@@ -161,6 +161,7 @@ mas 'WireGuard', id: 1451685025                 # WireGuard VPN client
 brew 'age'              # Simple, modern file encryption
 brew 'git-filter-repo'  # Rewrite and clean up git repository history
 brew 'gitleaks'         # Scan git repos for secrets and credentials
+brew 'openbao'          # Open-source Vault fork for secrets management
 brew 'sops'             # Encrypt and edit secret files
 brew 'trivy'            # Vulnerability scanner for containers and filesystems
 cask 'gpg-suite'        # GPG tools for encrypting emails and files
