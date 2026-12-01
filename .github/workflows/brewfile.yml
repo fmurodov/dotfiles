@@ -42,18 +42,25 @@ jobs:
           fi
           echo "No duplicates"
 
-      - name: Install taps
+      - name: Install and trust taps
         run: |
-          # Supports both "tap 'user/repo'" and "tap 'user/repo', 'https://custom/url'"
-          sed -nE "s/^tap '([^']+)'(, *'([^']+)')?.*/\1 \3/p" Brewfile |
-          while read -r name url; do
+          # Supports "tap 'user/repo'" and "tap 'user/repo', 'https://custom/url'".
+          # Homebrew 7+ only loads third-party taps once trusted, so mirror the
+          # Brewfile's "trusted: true" flags with brew trust.
+          grep -E "^tap '" Brewfile | while read -r line; do
+            name=$(sed -nE "s/^tap '([^']+)'.*/\1/p" <<<"$line")
+            url=$(sed -nE "s/^tap '[^']+', *'([^']+)'.*/\1/p" <<<"$line")
             for attempt in 1 2 3; do
               brew tap "$name" ${url:+"$url"} && break
               [ "$attempt" -eq 3 ] && exit 1
               echo "Retrying $name in $((attempt * 15))s..."
               sleep $((attempt * 15))
             done
+            if grep -q "trusted: *true" <<<"$line"; then
+              brew trust --tap "$name"
+            fi
           done
+          brew trust
 
       - name: Verify packages exist in Homebrew
         run: |
@@ -67,6 +74,7 @@ jobs:
               echo "✓ $package exists"
             else
               echo "✗ $package NOT FOUND in Homebrew"
+              brew info "$package" 2>&1 | tail -3 | sed 's/^/    /'
               FAILED=1
             fi
           done
@@ -80,6 +88,7 @@ jobs:
               echo "✓ $cask exists"
             else
               echo "✗ $cask NOT FOUND in Homebrew Cask"
+              brew info --cask "$cask" 2>&1 | tail -3 | sed 's/^/    /'
               FAILED=1
             fi
           done
