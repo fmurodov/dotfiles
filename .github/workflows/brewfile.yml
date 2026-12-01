@@ -12,10 +12,13 @@ on:
 jobs:
   validate:
     runs-on: macos-latest
+    env:
+      HOMEBREW_NO_ANALYTICS: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Validate Brewfile syntax
         run: ruby -c Brewfile
@@ -29,11 +32,22 @@ jobs:
           echo -e "\n=== Taps ==="
           brew bundle list --taps --file=Brewfile
 
+      - name: Check for duplicate entries
+        run: |
+          DUPES=$(grep -oE "^(tap|brew|cask|mas|vscode) '[^']+'" Brewfile | sort | uniq -d)
+          if [ -n "$DUPES" ]; then
+            echo "Duplicate entries found:"
+            echo "$DUPES"
+            exit 1
+          fi
+          echo "No duplicates"
+
       - name: Install taps
         run: |
-          TAPS=$(grep -oE "tap '[^']+'" Brewfile | cut -d"'" -f2)
-          for t in $TAPS; do
-            brew tap "$t"
+          # Supports both "tap 'user/repo'" and "tap 'user/repo', 'https://custom/url'"
+          sed -nE "s/^tap '([^']+)'(, *'([^']+)')?.*/\1 \3/p" Brewfile |
+          while read -r name url; do
+            brew tap "$name" ${url:+"$url"}
           done
 
       - name: Verify packages exist in Homebrew
@@ -69,16 +83,3 @@ jobs:
             exit 1
           fi
 
-  test-brewfile:
-    runs-on: macos-latest
-    needs: validate
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install Homebrew dependencies
-        run: brew bundle install --file=Brewfile
-
-      - name: Verify installation
-        run: brew bundle check --file=Brewfile

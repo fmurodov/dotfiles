@@ -87,7 +87,6 @@ cask 'claude'                                 # Anthropic's official Claude AI d
 cask 'claude-code'                            # Anthropic's terminal-based AI coding assistant
 cask 'google-gemini'                          # Native desktop AI assistant from Google
 cask 'lm-studio'                              # Discover, download, and run local LLMs
-cask 'lm-studio'                              # Discover, download, and run local LLMs
 brew 'anomalyco/tap/opencode', trusted: true  # Open AI coding agent
 
 ###########################################################
