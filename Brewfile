@@ -22,6 +22,7 @@ brew 'fish'      # User-friendly command-line shell
 brew 'tmux'      # Terminal multiplexer
 cask 'ghostty'   # Terminal emulator with native UI and GPU acceleration
 cask 'kitty'     # GPU-based terminal emulator
+brew 'sshuttle'  # Proxy server that works as a poor man's VPN
 
 ###########################################################
 # CLI Tools                                               #
@@ -179,6 +180,7 @@ cask 'slack' if COMPUTER_NAME == 'fmurodov-pro' # Team messaging and collaborati
 cask 'telegram'                                # Fast and secure messaging app
 cask 'whatsapp'                                # WhatsApp native desktop client
 cask 'zoom'                                    # Video meetings and conferencing
+cask 'halloy'                                  # IRC client
 
 # Browsers
 cask 'comet'          # Web browser with integrated AI assistant
@@ -213,6 +215,9 @@ cask 'orcaslicer'     # G-code generator for 3D printers
 cask 'xquartz'                        # X11 window system for macOS
 mas 'Itsyhome', id: 6758070650        # iOS-style home screen launcher for macOS
 mas 'PDFScanner', id: 410968114       # Scan and OCR documents to PDF
+mas 'Pages', id: 361309726            # Apple word processor
+mas 'Numbers', id: 361304891          # Apple spreadsheet app
+mas 'Keynote', id: 361285480          # Apple presentation app
 
 ###########################################################
 # VS Code Extensions                                      #
