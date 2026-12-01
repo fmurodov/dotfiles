@@ -47,7 +47,12 @@ jobs:
           # Supports both "tap 'user/repo'" and "tap 'user/repo', 'https://custom/url'"
           sed -nE "s/^tap '([^']+)'(, *'([^']+)')?.*/\1 \3/p" Brewfile |
           while read -r name url; do
-            brew tap "$name" ${url:+"$url"}
+            for attempt in 1 2 3; do
+              brew tap "$name" ${url:+"$url"} && break
+              [ "$attempt" -eq 3 ] && exit 1
+              echo "Retrying $name in $((attempt * 15))s..."
+              sleep $((attempt * 15))
+            done
           done
 
       - name: Verify packages exist in Homebrew
