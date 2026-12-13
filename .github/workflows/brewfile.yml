@@ -9,6 +9,9 @@ on:
     paths:
       - "Brewfile*"
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: macos-latest
