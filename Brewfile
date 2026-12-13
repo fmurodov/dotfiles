@@ -21,7 +21,6 @@ tap 'jreznik/meshy', 'https://codeberg.org/jreznik/homebrew-meshy', trusted: tru
 brew 'fish'      # User-friendly command-line shell
 brew 'tmux'      # Terminal multiplexer
 cask 'ghostty'   # Terminal emulator with native UI and GPU acceleration
-cask 'kitty'     # GPU-based terminal emulator
 brew 'sshuttle'  # Proxy server that works as a poor man's VPN
 
 ###########################################################
@@ -80,7 +79,6 @@ cask 'zed'                    # Multiplayer code editor
 
 # API & Database
 cask 'bruno'       # Open-source API explorer and testing IDE
-cask 'tableplus'   # Native GUI for relational databases
 cask 'tablepro'    # Native database client for many database types
 # AI & LLM
 cask 'claude'                                 # Anthropic's official Claude AI desktop app
