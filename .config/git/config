@@ -1,0 +1,36 @@
+# Shared settings. Identity, signing key, work includes and credential
+# helpers live in ~/.gitconfig (local, not in this repo), which wins.
+[init]
+	defaultBranch = master
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[pull]
+	rebase = true
+[rebase]
+	autoStash = true
+[merge]
+	conflictStyle = zdiff3
+[rerere]
+	enabled = true
+[diff]
+	algorithm = histogram
+	tool = difftastic
+[difftool]
+	prompt = false
+[difftool "difftastic"]
+	cmd = difft "$LOCAL" "$REMOTE"
+[pager]
+	difftool = true
+[branch]
+	sort = -committerdate
+[transfer]
+	fsckObjects = true
+[commit]
+	gpgSign = true
+[tag]
+	gpgSign = true
+[alias]
+	dft = difftool
+	clean-branches = !git fetch && git branch -vv | grep ': gone]' | awk '{print $1}' | xargs git branch -D

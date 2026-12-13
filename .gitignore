@@ -16,3 +16,11 @@ Brewfile.lock.json
 .env
 *.key
 *.pem
+
+# Never commit keys or host lists
+.ssh/config.d/
+id_*
+*_id_*
+known_hosts*
+*.bak
+.claude/

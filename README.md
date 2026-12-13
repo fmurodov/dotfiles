@@ -22,9 +22,20 @@ ln -sf ~/.dotfiles/Brewfile ~/.Brewfile
 ln -sf ~/.dotfiles/.config/ghostty/config ~/.config/ghostty/config
 ln -sf ~/.dotfiles/.config/zed/settings.json ~/.config/zed/settings.json
 
+# Git and SSH (host blocks and identity stay local, see below)
+mkdir -p ~/.config/git ~/.ssh/config.d
+ln -sf ~/.dotfiles/.config/git/config ~/.config/git/config
+ln -sf ~/.dotfiles/.config/git/ignore ~/.config/git/ignore
+ln -sf ~/.dotfiles/.ssh/config ~/.ssh/config
+
 # Install packages
 brew bundle --global
 ```
+
+## Local only
+
+Not in this repo: `~/.gitconfig` (`[user]`, signing key, work `includeIf`, credential helpers,
+overrides `~/.config/git/config`), `~/.ssh/config.d/*` (Host blocks), keys and `known_hosts`.
 
 ## Usage
 
