@@ -27,6 +27,7 @@ mkdir -p ~/.config/git ~/.ssh/config.d
 ln -sf ~/.dotfiles/.config/git/config ~/.config/git/config
 ln -sf ~/.dotfiles/.config/git/ignore ~/.config/git/ignore
 ln -sf ~/.dotfiles/.ssh/config ~/.ssh/config
+ln -s ~/.dotfiles/.config/fish ~/.config/fish
 
 # Install packages
 brew bundle --global
