@@ -24,3 +24,8 @@ id_*
 known_hosts*
 *.bak
 .claude/
+
+# fish: machine state, generated completions, private vars
+.config/fish/fish_variables
+.config/fish/completions/
+.config/fish/conf.d/local.fish
